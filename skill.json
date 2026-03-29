@@ -1,0 +1,53 @@
+# OpenClaw Skill: SEO Audit Tool
+
+## Skill Info
+- **Name**: seo-audit
+- **Description**: Website SEO audit and reporting tool. Automatically checks broken links, analyzes meta tags, generates sitemap and HTML reports.
+- **Version**: 1.0.0
+
+## Action
+```json
+{
+  "action": "python3",
+  "args": [
+    "seo_reporter.py",
+    "--url", "${url}",
+    "--output", "${outputDir:./reports}",
+    "--depth", "${depth:3}",
+    "--check-broken-links"
+  ]
+}
+```
+
+## Parameters
+| Name | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|
+| url | string | yes | - | Website URL to audit |
+| outputDir | string | no | ./reports | Output directory for reports |
+| depth | number | no | 3 | Crawl depth |
+| checkBrokenLinks | boolean | no | false | Enable broken link checking |
+
+## Usage Example
+
+```json
+{
+  "skill": "seo-audit",
+  "params": {
+    "url": "https://miaoquai.com",
+    "outputDir": "./seo-reports",
+    "depth": 3
+  }
+}
+```
+
+## Features
+- 🔍 Broken link detection
+- 📊 Meta tag analysis (title, description, keywords)
+- 📑 Auto sitemap generation
+- 📈 SEO score calculation
+- 📝 Beautiful HTML reports
+
+## Requirements
+- Python 3.8+
+- requests
+- beautifulsoup4
